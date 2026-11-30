@@ -108,6 +108,17 @@ body.tfo .hero{display:block;margin:-16px -16px 14px;position:relative;backgroun
   <div id="loading" class="center muted" style="padding:40px 0">読み込み中…</div>
   <div id="fatal" class="card err hide"></div>
 
+  <section id="gate" class="hide">
+    <div class="card center">
+      <h2 id="gateTitle" style="margin-bottom:8px"></h2>
+      <p class="muted" style="margin-bottom:4px">APAC ARTS PROMOTION 公式LINE（@apacarts）を友だち追加すると、チケットが割引価格になります。公演のご案内もLINEでお届けします。</p>
+      <a class="btn" id="gateAdd" href="https://line.me/R/ti/p/@apacarts">友だち追加して割引で購入する</a>
+      <button class="btn sub" id="gateSkip" type="button">追加せずに定価で購入する</button>
+      <p class="muted" id="gateMsg" style="margin-top:12px">友だち追加のあと、この画面に戻ると割引価格に切り替わります。</p>
+      <p style="margin-top:6px"><a href="#" id="gateCheck" class="muted" style="text-decoration:underline">追加したのに切り替わらないとき</a></p>
+    </div>
+  </section>
+
   <section id="book" class="hide">
     <div class="hero" id="hero">
       <img id="heroImg" alt="">
@@ -195,7 +206,12 @@ async function api(body) {
   return j;
 }
 function token() { return liff.getIDToken(); }
-function show(id) { ['book', 'done', 'mine'].forEach(s => $(s).classList.toggle('hide', s !== id)); $('tabBook').classList.toggle('on', id !== 'mine'); $('tabMine').classList.toggle('on', id === 'mine'); }
+// 友だちでない方には、申込画面の前に「友だち追加して割引」か「定価で購入」かを選んでもらう
+let gateSkipped = false; try { gateSkipped = sessionStorage.getItem('ot_gate') === '1'; } catch (e) {}
+function lineOffAmount() { return info && info.lineOff != null ? info.lineOff : 500; }
+function needGate() { return isFriend === false && !gateSkipped && !!info && info.open && info.concerts.length > 0 && lineOffAmount() > 0; }
+function show(id) { if (id === 'book' && needGate()) { id = 'gate'; $('gateTitle').innerHTML = '公式LINEの友だち追加で<br>チケット1枚 ' + yen(lineOffAmount()) + ' 引き'; }
+  ['gate', 'book', 'done', 'mine'].forEach(s => $(s).classList.toggle('hide', s !== id)); $('tabBook').classList.toggle('on', id !== 'mine'); $('tabMine').classList.toggle('on', id === 'mine'); }
 function fatal(msg) { $('loading').classList.add('hide'); $('fatal').textContent = msg; $('fatal').classList.remove('hide'); }
 
 let isFriend = null;
@@ -212,9 +228,16 @@ function renderPrices() {
   if ($('payOpts')) renderPayNote();
   const n = $('friendNote');
   if (isFriend === false) {
-    n.innerHTML = '公式LINE（@apacarts）をお友達追加すると、チケットが1枚につき' + yen(info.lineOff == null ? 500 : info.lineOff) + '引きになります。<a href="https://line.me/R/ti/p/@apacarts">お友達追加はこちら</a>（追加後にこの画面を開き直してください）';
+    n.innerHTML = '公式LINE（@apacarts）をお友達追加すると、チケットが1枚につき' + yen(info.lineOff == null ? 500 : info.lineOff) + '引きになります。<a href="https://line.me/R/ti/p/@apacarts">お友達追加はこちら</a>（追加後、この画面に戻ると割引価格に切り替わります）';
     n.classList.remove('hide');
   } else n.classList.add('hide');
+}
+async function recheckFriend(manual) {
+  try {
+    const f = await liff.getFriendship();
+    if (f && f.friendFlag) { isFriend = true; renderPrices(); if (!$('gate').classList.contains('hide')) show('book'); return; }
+  } catch (e) {}
+  if (manual) $('gateMsg').textContent = 'まだ友だち追加を確認できません。追加してから、もう一度お試しください。';
 }
 // クーポンを適用して、割引後の金額を表示する（実際の金額は申込時にサーバーで再計算）
 let quote = null;
@@ -458,7 +481,7 @@ async function submit() {
     $('book').innerHTML = '<div class="card center"><h2>ただいま受付中の公演はありません</h2><p class="muted">マイチケットから、お申し込み済みのチケットをご確認いただけます。</p></div>';
   } else {
     info.concerts.forEach(c => { const o = document.createElement('option'); o.value = c.value; o.textContent = c.title; $('concert').appendChild(o); });
-    try { liff.getFriendship().then(f => { isFriend = !!(f && f.friendFlag); renderPrices(); }).catch(() => {}); } catch (e) {}
+    try { liff.getFriendship().then(f => { isFriend = !!(f && f.friendFlag); renderPrices(); if (!$('book').classList.contains('hide')) show('book'); }).catch(() => {}); } catch (e) {}
     try { const p = await liff.getProfile(); if (p && p.displayName && !$('name').value) $('name').placeholder = p.displayName; } catch (e) {}
     renderConcert(); renderPrices();
   }
@@ -474,6 +497,10 @@ async function submit() {
   $('coupon').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } });
   $('concert').addEventListener('change', clearQuote);
   $('tabBook').addEventListener('click', () => show('book'));
+  $('gateSkip').addEventListener('click', () => { gateSkipped = true; try { sessionStorage.setItem('ot_gate', '1'); } catch (e) {} show('book'); });
+  $('gateCheck').addEventListener('click', e => { e.preventDefault(); recheckFriend(true); });
+  const back = () => { if (!document.hidden && isFriend === false) recheckFriend(false); };
+  document.addEventListener('visibilitychange', back); window.addEventListener('focus', back); window.addEventListener('pageshow', back);
   $('tabMine').addEventListener('click', () => { show('mine'); loadTickets(); });
   $('toMine').addEventListener('click', () => { show('mine'); loadTickets(); });
   if (new URLSearchParams(location.search).get('view') === 'tickets') { show('mine'); loadTickets(); } else { show('book'); fetchTickets(); }
