@@ -4,120 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1a22">
-<title>プログラムノートはLINEでお届け｜シンフォニックウィンズ東京</title>
+<meta name="theme-color" content="#14201a">
+<title>プログラムノートはLINEでお届け｜APAC ARTS PROMOTION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800;900&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --pink:#e5196a; --red:#e8202a;
-    --bg:#0b1a22; --bg2:#10262f; --ink:#e9eef0; --sub:#9fb3ba; --line:rgba(255,255,255,.12);
+    --bg:#141d17; --bg2:#1b2a21; --ink:#ece6d6; --sub:#a9a58f; --line:rgba(214,176,98,.28);
+    --gold:#d6b062; --gold2:#f1d891; --yellow:#f3db00;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
-  body{margin:0; color:var(--ink); font-family:"Noto Sans JP",system-ui,sans-serif;
-    font-size:16px; line-height:1.95; letter-spacing:.02em; background:#081218;}
-  /* marble-like backdrop */
-  .bgfx{position:fixed; inset:0; z-index:-1;
-    background:
-      radial-gradient(120% 70% at 85% 0%, rgba(40,95,115,.55), transparent 60%),
-      radial-gradient(90% 60% at 0% 40%, rgba(25,70,88,.45), transparent 65%),
-      radial-gradient(100% 80% at 60% 100%, rgba(0,0,0,.9), transparent 70%),
-      linear-gradient(180deg,#0f2833 0%,#0b1a22 45%,#060d11 100%);}
-  .bgfx svg{position:absolute; inset:0; width:100%; height:100%; opacity:.35; mix-blend-mode:overlay}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.95;letter-spacing:.02em;
+    background:radial-gradient(120% 60% at 50% 0%,#24382b 0%,transparent 60%),linear-gradient(180deg,#18241c,#101712 60%,#0b100c);background-attachment:fixed}
+  .gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#a8823e);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  header.hero{padding:34px 22px 30px; max-width:720px; margin:0 auto}
-  .brand{border-left:4px solid var(--red); padding:2px 0 2px 12px; font-family:Montserrat,sans-serif;
-    font-weight:500; letter-spacing:.18em; font-size:13px; line-height:1.9; color:#fff}
-  .rex{margin:30px 0 0; text-align:right; font-family:Montserrat,sans-serif; font-weight:900; line-height:.86}
-  .rex .big{display:block; color:var(--pink); font-size:clamp(84px,30vw,170px); letter-spacing:-.02em}
-  .rex .name{display:block; color:#fff; font-size:clamp(30px,10.5vw,60px); letter-spacing:-.01em; margin-top:6px}
-  .sub{text-align:right; font-family:Montserrat,sans-serif; font-weight:800; font-size:clamp(14px,4.2vw,22px); line-height:1.25; margin-top:10px}
-  .sub .p{color:var(--pink)}
-  .title-ja{margin:30px 0 0; font-family:"Noto Serif JP",serif; font-weight:800; font-size:24px; line-height:1.45}
-  .title-ja small{display:block; font-size:14px; font-weight:600; color:var(--sub); margin-top:6px}
-  .pn{display:inline-block; margin-top:16px; background:var(--pink); color:#fff; font-family:Montserrat,sans-serif;
-    font-weight:800; letter-spacing:.2em; font-size:12px; padding:5px 12px}
-  .info{margin-top:18px; font-family:"Noto Serif JP",serif; font-weight:600; font-size:15px; line-height:1.75}
-  .info .date{font-size:30px; font-weight:800; letter-spacing:0}
-  .info .date small{font-size:15px}
-  .cast{margin-top:14px; font-size:14px; color:var(--sub); line-height:1.8}
-  .cast b{color:#fff; font-family:"Noto Serif JP",serif}
+  .hero{position:relative;max-width:720px;margin:0 auto}
+  .hero img{display:block;width:100%;height:auto}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,#141d17 92%)}
+  .head{max-width:720px;margin:-70px auto 0;position:relative;z-index:2;padding:0 22px 22px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#111;padding:4px 10px 4px 8px;font-weight:700}
+  .badge b{font-family:Cinzel,serif;font-size:20px;letter-spacing:.02em}
+  .badge span{font-size:8px;line-height:1.15;letter-spacing:.12em;text-align:left;border-left:1px solid #111;padding-left:6px}
+  .org{font-family:"Noto Serif JP",serif;font-weight:700;font-size:16px;margin:0;line-height:1.6}
+  h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(28px,8.4vw,52px);line-height:1.05;margin:6px 0 2px;letter-spacing:.02em}
+  h1 .amp{font-size:.7em}
+  .tag{font-family:"Noto Serif JP",serif;font-size:15px;color:var(--gold2);letter-spacing:.3em;margin:0}
+  .pn{display:inline-block;margin:16px 0 0;border:1px solid var(--gold);color:var(--gold2);font-family:Cinzel,serif;letter-spacing:.25em;font-size:12px;padding:4px 14px}
+  .orn{display:block;margin:18px auto 0;width:220px;height:14px}
+  .info{margin-top:14px;font-family:"Noto Serif JP",serif;font-size:15px;line-height:1.8}
+  .info .d{font-size:26px;font-weight:900}
+  .cast{margin-top:10px;font-size:13px;color:var(--sub);line-height:1.9}
+  .cast b{color:var(--ink);font-family:"Noto Serif JP",serif;font-weight:700}
 
-  nav.toc{position:sticky; top:0; z-index:10; background:rgba(8,18,24,.86);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:2px solid var(--pink)}
-  nav.toc ol{list-style:none; margin:0 auto; max-width:720px; padding:10px 14px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none}
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(16,23,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav.toc ol{list-style:none;margin:0 auto;max-width:720px;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
   nav.toc ol::-webkit-scrollbar{display:none}
-  nav.toc a{display:block; white-space:nowrap; text-decoration:none; color:#fff; font-size:13px;
-    padding:5px 12px; border:1px solid var(--line); border-radius:2px}
-  nav.toc a.on{background:var(--pink); border-color:var(--pink)}
+  nav.toc a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;padding:5px 13px;border:1px solid var(--line);border-radius:999px}
+  nav.toc a.on{border-color:var(--gold);color:#1a1408;background:linear-gradient(180deg,var(--gold2),var(--gold))}
 
-  main{max-width:720px; margin:0 auto; padding:6px 20px 50px}
-  .index{margin:22px 0 6px; padding:0; list-style:none}
+  main{max-width:720px;margin:0 auto;padding:6px 20px 40px}
+  .index{list-style:none;margin:22px 0 4px;padding:0}
   .index li{border-bottom:1px solid var(--line)}
-  .index a{display:block; padding:11px 2px; text-decoration:none; line-height:1.5}
-  .index .t{display:block; color:var(--pink); font-family:"Noto Serif JP",serif; font-weight:800; font-size:16px}
-  .index .c{display:block; color:var(--sub); font-size:12px; font-family:Montserrat,sans-serif; font-weight:500; letter-spacing:.03em}
+  .index a{display:block;padding:11px 2px;text-decoration:none;line-height:1.5}
+  .index .c{display:block;color:var(--sub);font-size:12px}
+  .index .t{display:block;color:var(--ink);font-family:"Noto Serif JP",serif;font-weight:700;font-size:17px}
+  .index .e{display:block;color:var(--gold);font-size:12px;font-style:italic}
 
-  section{scroll-margin-top:62px; padding-top:40px}
-  .composer{color:#fff; font-family:"Noto Serif JP",serif; font-weight:600; font-size:14px; margin:0;
-    border-left:4px solid var(--red); padding-left:10px; line-height:1.4}
-  h2{font-family:"Noto Serif JP",serif; font-weight:800; color:var(--pink); font-size:23px; line-height:1.45; margin:10px 0 2px}
-  .en{font-family:"Noto Serif JP",serif; color:var(--pink); opacity:.85; font-size:13px; margin:0 0 4px; line-height:1.5}
-  .mv{display:inline-block; color:#fff; background:rgba(229,25,106,.18); border:1px solid var(--pink);
-    font-size:12px; padding:0 10px; margin:4px 0 14px; letter-spacing:.1em}
-  section > p:not(.composer):not(.en):not(.mv){color:var(--ink)}
+  section{scroll-margin-top:62px;padding-top:42px}
+  .composer{margin:0;color:var(--gold2);font-family:"Noto Serif JP",serif;font-size:14px}
+  h2{font-family:"Noto Serif JP",serif;font-weight:900;font-size:24px;line-height:1.45;margin:4px 0 2px}
+  .en{margin:0;color:var(--gold);font-size:13px;font-style:italic;line-height:1.6}
+  .prem{display:inline-block;margin:10px 0 14px;font-size:12px;color:#1a1408;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:1px 10px;letter-spacing:.08em;font-weight:700}
+  .arr{display:block;color:var(--sub);font-size:13px;margin-top:6px}
   p{margin:0 0 1.1em}
-  h3{font-family:"Noto Serif JP",serif; font-weight:800; font-size:17px; margin:1.7em 0 .4em; color:#fff}
-  h3 span{color:var(--pink); margin-right:.5em; font-size:14px}
-  blockquote{margin:14px 0 1.2em; padding:14px 16px; border-left:4px solid var(--pink); background:rgba(255,255,255,.05);
-    font-family:"Noto Serif JP",serif; line-height:1.8}
-  blockquote small{display:block; color:var(--sub); font-family:"Noto Sans JP",sans-serif; font-size:12px; margin-top:6px}
-  ol.titles{padding-left:1.4em; margin:0 0 1.1em}
-  ol.titles li{margin-bottom:.5em; font-family:Montserrat,sans-serif; font-weight:500; font-size:14px; line-height:1.5}
-  ol.titles li::marker{color:var(--pink); font-weight:800}
-  ol.titles i{display:block; color:var(--sub); font-style:normal; font-family:"Noto Sans JP",sans-serif; font-size:13px}
-  .top{display:block; text-align:right; font-size:12px; color:var(--sub); text-decoration:none; margin-top:6px}
-  hr{border:0; border-top:1px solid var(--line); margin:34px 0 0}
-  footer{margin-top:10px; background:var(--pink); color:#fff; text-align:center; padding:16px 18px 22px; font-size:13px; line-height:1.8}
-  footer b{font-family:Montserrat,sans-serif; letter-spacing:.06em}
-  footer a{color:#fff}
+  h3{font-family:"Noto Serif JP",serif;font-weight:700;font-size:17px;margin:1.8em 0 .4em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+  h3 span{color:var(--gold);font-family:Cinzel,serif;margin-right:.6em;font-size:14px;letter-spacing:.08em}
+  h3 small{display:block;font-size:12px;color:var(--sub);font-weight:400;font-family:"Noto Sans JP",sans-serif}
+  .sep{display:block;margin:40px auto 0;width:160px;height:12px;opacity:.8}
+  .top{display:block;text-align:right;font-size:12px;color:var(--sub);text-decoration:none;margin-top:4px}
+  .cd{margin:46px 0 0;padding:18px;border:1px solid var(--line);background:rgba(214,176,98,.06)}
+  .cd h4{margin:0 0 6px;font-family:"Noto Serif JP",serif;color:var(--gold2);font-size:16px}
+  .cd p{margin:0;font-size:14px}
+  footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:12px;padding:24px 18px 40px;line-height:1.9}
+  footer a{color:var(--gold2)}
 </style>
 <style>
-  .gate{max-width:560px;margin:0 auto;padding:10px 22px 50px}
-  .gate h2{font-family:"Noto Serif JP",serif;font-weight:800;color:#fff;font-size:22px;line-height:1.6;margin:8px 0 12px}
-  .gate h2 em{font-style:normal;color:var(--pink)}
-  .gate p{color:var(--ink)}
-  .linebtn{display:block;text-align:center;background:#06c755;color:#fff;text-decoration:none;font-weight:700;
-    font-size:18px;padding:16px;border-radius:6px;margin:22px 0 10px;letter-spacing:.05em}
-  .note{font-size:13px;color:var(--sub)}
-  .qr{background:#fff;width:200px;margin:26px auto 8px;padding:8px}
-  .qr svg{display:block;width:100%;height:auto}
-  .qrcap{text-align:center;font-size:13px;color:var(--sub)}
-  ol.steps{padding-left:1.3em} ol.steps li{margin-bottom:.3em}
+ .gate{max-width:560px;margin:0 auto;padding:4px 22px 40px;text-align:center}
+ .gate h2{font-family:"Noto Serif JP",serif;font-weight:900;font-size:21px;line-height:1.7;margin:10px 0 12px}
+ .gate p{text-align:left}
+ .linebtn{display:block;text-align:center;background:#06c755;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:6px;margin:22px 0 10px}
+ .note{font-size:13px;color:var(--sub)}
+ .qr{background:#fff;width:190px;margin:24px auto 8px;padding:8px}.qr svg{display:block;width:100%;height:auto}
+ .qrcap{font-size:13px;color:var(--sub);text-align:center!important}
 </style>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><svg><filter id="m"><feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="5" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .75  0 0 0 0 .8  0 0 0 1.4 -.55"/></filter><rect width="100%" height="100%" filter="url(#m)"/></svg></div>
-<header class="hero">
-  <div class="brand">SYMPHONIC<br>WINDS<br>TOKYO</div>
-  <p class="rex" aria-label="Rex Richardson"><span class="big">REX</span><span class="name">RICHARDSON</span></p>
-  <div class="sub">SYMPHONIC WINDS <span class="p">TOKYO</span><br>14th SUBSCRIPTION CONCERT</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d6b062" stop-opacity="0"/><stop offset=".5" stop-color="#f1d891"/><stop offset="1" stop-color="#d6b062" stop-opacity="0"/></linearGradient>
+  <symbol id="orn" viewBox="0 0 220 14"><path d="M0 7H96M124 7H220" stroke="url(#g)" stroke-width="1.2"/><path d="M110 1l6 6-6 6-6-6z" fill="none" stroke="#d6b062" stroke-width="1.2"/><circle cx="110" cy="7" r="1.6" fill="#f1d891"/></symbol>
+</defs></svg>
+<div class="hero"><img src="tfo14-d2482c/hero.jpg" alt="東京ファンファーレオーケストラ 第14回定期演奏会 DRAGONS & RINGS" width="900" height="708"></div>
+<header class="head">
+  <p class="org">東京ファンファーレオーケストラ<br>第14回定期演奏会</p>
+  <h1 class="gold">DRAGONS<span class="amp">&amp;</span>RINGS</h1>
   <span class="pn">PROGRAM NOTES</span>
+  <svg class="orn"><use href="#orn"/></svg>
 </header>
 <main class="gate">
-  <h2>本日のプログラムノートは<br><em>LINE公式アカウント</em>の<br>友だち限定でお届けしています</h2>
-  <p>全6曲の曲目解説を、スマホで読みやすいページにまとめました。友だち追加するとすぐにページのリンクが届きます。</p>
+  <h2>本日のプログラムノートは<br><span class="gold">LINE公式アカウント</span>の<br>友だち限定でお届けしています</h2>
+  <p>全3曲の曲目解説を、スマホで読みやすいページにまとめました。友だち追加のあと、トーク画面で「プログラムノート」と送ると、すぐにページのリンクが届きます。</p>
   <a class="linebtn" href="https://lin.ee/xz6iAaq">LINEで友だち追加する</a>
   <p class="note">すでに友だちの方は、トーク画面で「プログラムノート」と送ってください。</p>
-  <div class="qr" aria-label="LINE友だち追加QRコード"><svg xmlns="http://www.w3.org/2000/svg" width="174" height="174" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#0b1a22" d="M2 2.5h7m1 0h2m1 0h3m2 0h1m1 0h7m-25 1h1m5 0h1m2 0h1m3 0h2m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h5m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m7 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m2 0h1m6 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m1 0h1m1 0h1m-15 1h1m1 0h1m3 0h2m5 0h1m5 0h1m2 0h1m1 0h1m-24 1h4m5 0h3m2 0h2m1 0h2m1 0h1m1 0h2m-25 1h2m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m1 0h4m1 0h1m-25 1h4m1 0h1m3 0h2m1 0h1m1 0h4m1 0h3m-18 1h3m5 0h1m3 0h1m1 0h2m4 0h1m-23 1h2m5 0h1m2 0h1m2 0h1m2 0h2m3 0h2m-25 1h5m1 0h2m1 0h1m2 0h4m5 0h2m1 0h1m-22 1h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h4m-22 1h11m4 0h6m2 0h1m-16 1h2m4 0h1m1 0h1m3 0h1m3 0h1m-25 1h7m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m4 0h3m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m4 0h10m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m4 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m3 0h3m3 0h5m-21 1h7m1 0h1m3 0h3m1 0h2m3 0h1m2 0h1"/></g></svg>
+  <div class="qr" aria-label="LINE友だち追加QRコード"><svg xmlns="http://www.w3.org/2000/svg" width="174" height="174" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#141d17" d="M2 2.5h7m1 0h2m1 0h3m2 0h1m1 0h7m-25 1h1m5 0h1m2 0h1m3 0h2m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h5m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m7 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m2 0h1m6 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m1 0h1m1 0h1m-15 1h1m1 0h1m3 0h2m5 0h1m5 0h1m2 0h1m1 0h1m-24 1h4m5 0h3m2 0h2m1 0h2m1 0h1m1 0h2m-25 1h2m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m1 0h4m1 0h1m-25 1h4m1 0h1m3 0h2m1 0h1m1 0h4m1 0h3m-18 1h3m5 0h1m3 0h1m1 0h2m4 0h1m-23 1h2m5 0h1m2 0h1m2 0h1m2 0h2m3 0h2m-25 1h5m1 0h2m1 0h1m2 0h4m5 0h2m1 0h1m-22 1h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h4m-22 1h11m4 0h6m2 0h1m-16 1h2m4 0h1m1 0h1m3 0h1m3 0h1m-25 1h7m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m4 0h3m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m4 0h10m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m4 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m3 0h3m3 0h5m-21 1h7m1 0h1m3 0h3m1 0h2m3 0h1m2 0h1"/></g></svg>
 </div>
-  <p class="qrcap">パソコンでご覧の方はスマホでこちらのQRコードを読み取ってください</p>
+  <p class="qrcap">パソコンでご覧の方はスマホでQRコードを読み取ってください</p>
 </main>
-<footer>
-  <b>APAC ARTS PROMOTION</b><br>
-  <a href="https://apacarts.com">apacarts.com</a>
-</footer>
+<footer>主催 <b>APAC ARTS PROMOTION</b><br><a href="https://apacarts.com">apacarts.com</a></footer>
 </body>
 </html>
