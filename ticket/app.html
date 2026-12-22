@@ -166,7 +166,7 @@ body.tfo .hero{display:block;margin:-16px -16px 14px;position:relative;backgroun
       <h2>お支払い方法</h2>
       <div class="opt" id="payOpts">
         <label><input type="radio" name="pay" value="card" checked> カード・電子決済</label>
-        <label id="bankOpt"><input type="radio" name="pay" value="bank"> 銀行振込</label>
+        <label id="doorOpt"><input type="radio" name="pay" value="door"> 当日、会場受付で精算</label>
       </div>
       <p class="muted" id="payNote" style="margin:8px 0 0"></p>
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:14px"><input type="checkbox" id="agree" style="width:auto;margin-top:5px"> <span>Under25は当日身分証の提示が必要なこと、<a href="https://apacarts.com/tokushoho" target="_blank">特定商取引法に基づく表記</a>と<a href="https://apacarts.com/about-aap" target="_blank">プライバシーポリシー</a>を確認しました</span></label>
@@ -300,8 +300,6 @@ function renderConcert() {
   applyTheme(c);
   $('concertInfo').textContent = c ? c.date + '\n' + info.venue : '';
   $('concertInfo').style.whiteSpace = 'pre-line';
-  $('bankOpt').classList.toggle('hide', !c || !c.bankOk);
-  if (!c || !c.bankOk) document.querySelector('input[name=pay][value=card]').checked = true;
   renderPayNote();
 }
 function isFree() { return !!(quote && quote.applied && quote.total === 0); }
@@ -314,7 +312,7 @@ function renderPayNote() {
   const pay = document.querySelector('input[name=pay]:checked').value;
   $('payNote').textContent = pay === 'card'
     ? '申し込み後に表示される画面からお支払いください。お支払いが完了すると、QRコード付きのチケットがLINEに届きます。'
-    : '申し込みから5日以内にお振り込みください。振込先とチケットはすぐにLINEに届きます。';
+    : '公演当日、会場の受付でお支払いください（現金・カード・電子マネー）。チケットはすぐにLINEに届きます。';
 }
 
 let ticketsP = null;
@@ -454,7 +452,9 @@ async function submit() {
       $('payBtn').onclick = ev => { ev.preventDefault(); liff.openWindow({ url: j.payUrl, external: false }); };
     } else {
       $('payBtn').classList.add('hide');
-      $('doneText').textContent = j.pay === '銀行振込'
+      $('doneText').textContent = j.pay === '当日精算'
+        ? 'お支払い金額は ' + yen(j.total) + ' です。公演当日、会場の受付でお支払いください（現金・カード・電子マネー）。チケットはLINEとマイチケットでご確認いただけます。'
+        : j.pay === '銀行振込'
         ? 'お支払い金額は ' + yen(j.total) + ' です。' + (j.deadline ? j.deadline + 'までに' : '') + 'お振り込みください。振込先はLINEのトークに送りました。チケットはLINEとマイチケットでご確認いただけます。'
         : 'チケットはLINEとマイチケットでご確認いただけます。当日はお支払いが不要です。';
     }
